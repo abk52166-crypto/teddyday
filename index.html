@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Teddy Day - For Manaar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at center, #fff0f5 0%, #ffdee9 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .header { text-align: center; margin-top: 20px; z-index: 10; }
+        .header h1 { 
+            font-family: 'Dancing Script', cursive; 
+            color: #d87093; 
+            font-size: 2.5rem; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* The Teddy Area */
+        .teddy-container {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            margin: 40px 0;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        /* Simple CSS Teddy Bear */
+        .teddy {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .teddy:active { transform: scale(1.1); }
+
+        .bear-body { width: 120px; height: 120px; background: #8b4513; border-radius: 50%; position: absolute; bottom: 20px; left: 40px; }
+        .bear-head { width: 100px; height: 90px; background: #a0522d; border-radius: 50%; position: absolute; top: 30px; left: 50px; }
+        .bear-ear { width: 35px; height: 35px; background: #8b4513; border-radius: 50%; position: absolute; }
+        .ear-l { top: 25px; left: 45px; }
+        .ear-r { top: 25px; right: 45px; }
+        
+        .bear-eye { width: 10px; height: 10px; background: #000; border-radius: 50%; position: absolute; top: 40px; }
+        .eye-l { left: 25px; }
+        .eye-r { right: 25px; }
+        
+        .bear-nose { width: 15px; height: 10px; background: #4b2c20; border-radius: 50%; position: absolute; top: 55px; left: 42.5px; }
+
+        /* Heart on Teddy */
+        .teddy-heart {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff4d4d;
+            font-size: 40px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        /* Floating Paragraphs */
+        .message-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(216, 112, 147, 0.3);
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+            color: #4b2c20;
+            line-height: 1.6;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .message-box.show { opacity: 1; transform: translateY(0); }
+
+        /* Floating Bears/Hearts BG */
+        .particle { position: fixed; pointer-events: none; opacity: 0.5; z-index: 1; animation: floatUp 5s linear infinite; }
+        @keyframes floatUp {
+            from { transform: translateY(100vh) rotate(0deg); }
+            to { transform: translateY(-10vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Happy Teddy Day</h1>
+        <p style="color: #d87093;">Tap the teddy for a hug, Manaar...</p>
+    </div>
+
+    <div class="teddy-container" onclick="showMessage()">
+        <div class="teddy">
+            <div class="ear-l bear-ear"></div>
+            <div class="ear-r bear-ear"></div>
+            <div class="bear-body"></div>
+            <div class="bear-head">
+                <div class="eye-l bear-eye"></div>
+                <div class="eye-r bear-eye"></div>
+                <div class="bear-nose"></div>
+            </div>
+            <div class="teddy-heart">❤</div>
+        </div>
+    </div>
+
+    <div class="message-box" id="msg">
+        Since I can't be there to give you a real hug today, I made this teddy to hold onto my love for you. Manaar, you are my softest place to land.
+    </div>
+
+    <script>
+        let clicks = 0;
+        const messages = [
+            "Yk since I cant give you a teddy in real life so I made this teddy to express my love for you. Manaar, you are the only home my heart feels the softest.",
+            "I wish I could be the one you are hugging right now, because I really need it but until then let this remind you that Im always yours and always will be.",
+            "Happy teddy day, my beautiful jaan my Manaar."
+        ];
+
+        function showMessage() {
+            const box = document.getElementById('msg');
+            box.classList.remove('show');
+            setTimeout(() => {
+                box.innerHTML = messages[clicks % messages.length];
+                box.classList.add('show');
+                clicks++;
+            }, 100);
+        }
+
+        // Create floating hearts
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.innerHTML = Math.random() > 0.5 ? '🧸' : '❤';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = Math.random() * 20 + 10 + 'px';
+            p.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 5000);
+        }, 400);
+    </script>
+</body>
+</html>
